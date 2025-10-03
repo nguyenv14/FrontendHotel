@@ -8,9 +8,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   runtimeConfig: {
     public: {
-      appName: process.env.APP_NAME || "MiniJira",
-      appBaseUrl: process.env.APP_BASE_URL || "http://localhost:3000",
-      apiBaseUrl: process.env.API_BASE_URL || "http://localhost:8000/api",
+      apiBase: process.env.API_BASE_URL || 'http://localhost:8000/api',
     },
   },
   vite: {

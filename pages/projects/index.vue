@@ -136,6 +136,7 @@
                   @click="viewProject(project)"
                 />
                 <Button
+                  v-if="authStore.userInfo?._id == project.created_by"
                   icon="pi pi-trash"
                   class="p-button-rounded p-button-danger p-button-text p-button-sm"
                   title="Delete"
@@ -227,6 +228,9 @@ import { useToast } from "primevue/usetoast";
 import { getApiRoutes } from "@/utils/api";
 import LoadingComponent from "@/components/LoadingComponent.vue";
 import SaveProjectDialogVue from "@/components/project/SaveProjectDialog.vue";
+import { useAuthStore } from "@/stores/auth";
+
+const authStore = useAuthStore();
 
 // Enum màu từ API
 const BoardColor = {
@@ -476,6 +480,8 @@ watch([currentPage, rowsPerPage], async () => {
 });
 
 onMounted(async () => {
+  authStore.loadFromStorage();
+
   await fetchDataSearch();
 });
 

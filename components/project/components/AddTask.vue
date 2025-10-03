@@ -253,7 +253,7 @@ const localTaskForm = reactive<TaskDetail>({
   parent_task_id: "",
   is_subtask: false,
   checklists: [],
-  comments: []
+  comments: [],
 });
 
 const fileInput = ref<HTMLInputElement | null>(null);
@@ -385,16 +385,15 @@ function setErrors(validationErrors: any) {
 
 const saveTask = async () => {
   updateTags();
-  updateAttachments();
-
   // Reset errors trước khi submit
   errors.value = {};
 
-  const taskToSave: TaskDetail = {
+  const taskToSave: Partial<TaskDetail> = {
     ...localTaskForm,
     _id: props.initialTask?._id || "",
+    status: localTaskForm.status ?? 1,
   };
-
+  
   try {
     const response = await useRequest(api.task.save, {
       method: "POST",

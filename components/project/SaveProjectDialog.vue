@@ -242,7 +242,7 @@
             class="flex-1 outline-none border-none focus:ring-0 text-sm"
             placeholder="Nhập tag và nhấn Enter, Space hoặc ,"
             @keydown="handleKeydown"
-          />
+          >
         </div>
       </div>
     </div>
@@ -433,15 +433,35 @@ const createProject = async () => {
 
   isCreating.value = true;
   try {
-    const requestBody = { ...newProject.value };
-    requestBody.start_date = requestBody.start_date
-      ? new Date(requestBody.start_date).toISOString()
-      : null;
+    // const requestBody = { ...newProject.value };
+    // requestBody.start_date = requestBody.start_date
+    //   ? new Date(requestBody.start_date).toISOString()
+    //   : null;
 
-    requestBody.end_date = requestBody.end_date
-      ? new Date(requestBody.end_date).toISOString()
-      : null;
+    // requestBody.end_date = requestBody.end_date
+    //   ? new Date(requestBody.end_date).toISOString()
+    //   : null;
 
+    const requestBody = {
+      name: newProject.value.name,
+      basicInfo: newProject.value.basicInfo,
+      code: newProject.value.code,
+      description: newProject.value.description,
+      features: newProject.value.features,
+      project_type: newProject.value.project_type,
+      categories: newProject.value.categories,
+      industry: newProject.value.industry,
+      start_date: newProject.value.start_date
+        ? new Date(newProject.value.start_date).toISOString()
+        : null,
+      end_date: newProject.value.end_date
+        ? new Date(newProject.value.end_date).toISOString()
+        : null,
+      tags: newProject.value.tags,
+      manager: newProject.value.manager,
+      color: newProject.value.color,
+      status: 0, // or 1, depending on your business logic
+    };
     const response = await useRequest(api.project.project, {
       method: "POST",
       body: requestBody,

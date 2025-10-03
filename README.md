@@ -1,75 +1,19 @@
-# Nuxt Minimal Starter
+Stuctured Nuxt 3 Project
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+project-root/
+├─ composables/            # Chứa logic tái sử dụng (gọi API, hooks)
+│   ├─ useApi.ts           # Hàm gọi API chung (fetch wrapper)
+│   └─ useAuth.ts          # Ví dụ: login, logout
+│
+├─ services/               # Layer service: định nghĩa API cụ thể
+│   └─ authService.ts      # API login, register...
+│   └─ projectService.ts   # API liên quan project
+│
+├─ types/                  # Định nghĩa request/response
+│   └─ auth.d.ts           # LoginRequest, LoginResponse
+│   └─ project.d.ts
+│
+├─ pages/                  # Nuxt pages
+│   └─ login.vue
+│
+nuxt.config.ts
